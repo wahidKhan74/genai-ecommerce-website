@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart | ShopEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Cart Logic -->
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/cart-page.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="bg-blue-600 text-white w-9 h-9 flex items-center justify-center rounded-lg text-lg">
+        🛒
+      </div>
+      <span class="text-xl font-bold">ShopEase</span>
+    </a>
+
+    <div class="flex items-center gap-6 font-medium">
+      <a href="index.html" class="hover:text-blue-600">Home</a>
+      <a href="index.html#products" class="hover:text-blue-600">Products</a>
+
+      <a href="cart.html" class="relative text-2xl">
+        🛍️
+        <span
+          id="cartCount"
+          class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 rounded-full"
+        >0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main class="max-w-7xl mx-auto px-4 py-10">
+
+  <h1 class="text-2xl font-bold mb-8">Shopping Cart</h1>
+
+  <!-- Empty Cart -->
+  <div id="emptyCart" class="hidden bg-white p-10 rounded-lg shadow text-center">
+    <div class="text-6xl mb-4">🛒</div>
+    <h2 class="text-xl font-semibold mb-2">Your cart is empty</h2>
+    <p class="text-gray-500 mb-6">
+      Looks like you haven’t added anything yet.
+    </p>
+    <a
+      href="index.html"
+      class="bg-blue-600 text-white px-6 py-3 rounded-md font-semibold"
+    >
+      Continue Shopping
+    </a>
+  </div>
+
+  <!-- Cart Content -->
+  <div id="cartContent" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Items -->
+    <div id="cartItems" class="lg:col-span-2 space-y-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Summary -->
+    <div class="bg-white p-6 rounded-lg shadow h-fit">
+      <h2 class="text-lg font-semibold mb-4">Order Summary</h2>
+
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span>Total Items</span>
+          <span id="summaryItems">0</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span>Subtotal</span>
+          <span>$<span id="summarySubtotal">0.00</span></span>
+        </div>
+
+        <div class="flex justify-between">
+          <span>Tax (5%)</span>
+          <span>$<span id="summaryTax">0.00</span></span>
+        </div>
+
+        <hr />
+
+        <div class="flex justify-between font-bold text-lg">
+          <span>Total</span>
+          <span>$<span id="summaryTotal">0.00</span></span>
+        </div>
+      </div>
+
+      <button
+        class="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-md font-semibold"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

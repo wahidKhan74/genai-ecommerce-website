@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>ShopEase | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/cart.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- ================= HEADER ================= -->
+    <header class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white w-10 h-10 flex items-center justify-center rounded-lg text-xl">
+                    🛒
+                </div>
+                <span class="text-xl font-bold">ShopEase</span>
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex flex-1 max-w-lg">
+                <input type="text" placeholder="Search products..." class="w-full px-4 py-2 border rounded-l-md focus:ring-2 focus:ring-blue-500" />
+                <button class="bg-blue-600 text-white px-4 rounded-r-md">🔍</button>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 font-medium">
+                <a href="index.html" class="text-blue-600 font-semibold">Home</a>
+                <a href="#products" class="hover:text-blue-600">Products</a>
+                <a href="#deals" class="hover:text-blue-600">Deals</a>
+                <a href="login.html" class="hover:text-blue-600">Login</a>
+                <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-md">Register</a>
+                <a href="cart.html" class="relative text-2xl">
+                    🛒
+                    <span
+                        id="cartCount"
+                        class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 rounded-full"
+                    >
+                        0
+                    </span>
+                    </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="md:hidden text-2xl">☰</button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 py-4 space-y-3">
+            <input type="text" placeholder="Search..." class="w-full px-4 py-2 border rounded-md" />
+            <a href="index.html" class="block">Home</a>
+            <a href="#products" class="block">Products</a>
+            <a href="#deals" class="block">Deals</a>
+            <a href="login.html" class="block">Login</a>
+            <a href="register.html" class="block font-semibold text-blue-600">Register</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+                    Shop Smarter.<br />Live Better.
+                </h1>
+                <p class="mt-4 text-gray-600">
+                    Discover premium products at unbeatable prices.
+                </p>
+                <div class="mt-6 flex gap-4">
+                    <a href="#products" class="bg-blue-600 text-white px-6 py-3 rounded-md font-semibold">
+          Shop Now
+        </a>
+                    <a href="#deals" class="border border-blue-600 text-blue-600 px-6 py-3 rounded-md font-semibold">
+          View Deals
+        </a>
+                </div>
+            </div>
+            <div class="text-9xl text-center">📦</div>
+        </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">Popular Categories</h2>
+            <div class="flex flex-wrap gap-4">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="electronics">Electronics</button>
+                <button class="category-btn" data-category="fashion">Fashion</button>
+                <button class="category-btn" data-category="home">Home</button>
+                <button class="category-btn" data-category="toys">Toys</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products" class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">Featured Products</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6">
+
+                <!-- 1. Smart Watch -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="electronics">
+                    <div class="text-6xl text-center mb-3">⌚</div>
+                    <h3 class="font-semibold">Smart Watch</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (120)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$99</span>
+                        <span class="line-through text-gray-400 ml-2">$129</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P001', name:'Smart Watch', price:99, image:'⌚' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 2. Wireless Headphones -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="electronics">
+                    <div class="text-6xl text-center mb-3">🎧</div>
+                    <h3 class="font-semibold">Wireless Headphones</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (98)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$79</span>
+                        <span class="line-through text-gray-400 ml-2">$99</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P002', name:'Wireless Headphones', price:79, image:'🎧' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 3. Running Shoes -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="fashion">
+                    <div class="text-6xl text-center mb-3">👟</div>
+                    <h3 class="font-semibold">Running Shoes</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐⭐ (210)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$120</span>
+                        <span class="line-through text-gray-400 ml-2">$150</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P003', name:'Running Shoes', price:120, image:'👟' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 4. Casual T-Shirt -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="fashion">
+                    <div class="text-6xl text-center mb-3">👕</div>
+                    <h3 class="font-semibold">Casual T-Shirt</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (75)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$25</span>
+                        <span class="line-through text-gray-400 ml-2">$35</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P004', name:'Casual T-Shirt', price:25, image:'👕' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 5. Laptop Pro -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="electronics">
+                    <div class="text-6xl text-center mb-3">💻</div>
+                    <h3 class="font-semibold">Laptop Pro 14"</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (64)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$899</span>
+                        <span class="line-through text-gray-400 ml-2">$999</span>
+                    </p>
+                    <p class="text-sm text-yellow-600">Limited Stock</p>
+                    <button onclick="addToCart({ id:'P005', name:'Laptop Pro 14', price:899, image:'💻' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 6. Comfort Sofa -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="home">
+                    <div class="text-6xl text-center mb-3">🛋</div>
+                    <h3 class="font-semibold">Comfort Sofa</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (52)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$499</span>
+                        <span class="line-through text-gray-400 ml-2">$650</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P006', name:'Comfort Sofa', price:499, image:'🛋' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 7. Table Lamp -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="home">
+                    <div class="text-6xl text-center mb-3">🏠</div>
+                    <h3 class="font-semibold">Modern Table Lamp</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (44)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$39</span>
+                        <span class="line-through text-gray-400 ml-2">$55</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P007', name:'Modern Table Lamp', price:39, image:'🏠' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 8. Teddy Bear -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="toys">
+                    <div class="text-6xl text-center mb-3">🧸</div>
+                    <h3 class="font-semibold">Teddy Bear</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐⭐ (180)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$19</span>
+                        <span class="line-through text-gray-400 ml-2">$29</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P008', name:'Teddy Bear', price:19, image:'🧸' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 9. Toy Racing Car -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="toys">
+                    <div class="text-6xl text-center mb-3">🚗</div>
+                    <h3 class="font-semibold">Toy Racing Car</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (61)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$15</span>
+                        <span class="line-through text-gray-400 ml-2">$22</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P009', name:'Toy Racing Car', price:15, image:'🚗' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+      Add to Cart
+    </button>
+                </div>
+
+                <!-- 10. Sunglasses -->
+                <div class="product-card border rounded-lg p-4 hover:shadow-lg" data-category="fashion">
+                    <div class="text-6xl text-center mb-3">🕶</div>
+                    <h3 class="font-semibold">Stylish Sunglasses</h3>
+                    <p class="text-sm text-gray-500">⭐⭐⭐⭐☆ (89)</p>
+                    <p class="mt-2">
+                        <span class="font-bold text-blue-600">$29</span>
+                        <span class="line-through text-gray-400 ml-2">$45</span>
+                    </p>
+                    <p class="text-sm text-green-600">In Stock</p>
+                    <button onclick="addToCart({ id:'P010', name:'Stylish Sunglasses', price:29, image:'🕶' })" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-md">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ================= PROMOS ================= -->
+    <section id="deals" class="py-12">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-6">
+            <div class="bg-blue-600 text-white p-8 rounded-lg">
+                <h3 class="text-xl font-bold">Summer Sale</h3>
+                <p>Up to 50% off selected items</p>
+            </div>
+            <div class="bg-green-600 text-white p-8 rounded-lg">
+                <h3 class="text-xl font-bold">Free Shipping</h3>
+                <p>On orders above $50</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUST ================= -->
+    <section class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-3 gap-6 text-center">
+            <div>⭐ 4.8/5 Customer Rating</div>
+            <div>🔒 Secure Payments</div>
+            <div>🚚 Fast Delivery</div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-800 text-gray-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-6">
+            <div>
+                <h4 class="font-bold mb-3">ShopEase</h4>
+                <p>Your trusted shopping partner.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li>About</li>
+                    <li>Careers</li>
+                    <li>Support</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">Contact</h4>
+                <p>Email: support@shopease.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">Follow Us</h4>
+                <div class="text-xl space-x-3">🌐 📘 🐦 📸</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JS ================= -->
+    <script src="js/navbar.js"></script>
+    <script src="js/filter.js"></script>
+
+</body>
+
+</html>
